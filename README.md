@@ -73,13 +73,13 @@ routing bgp network add network=[NETWORK-ADDRESS/24]
 routing bgp network add network=[NETWORK-ADDRESS/24]
 routing bgp network add network=[NETWORK-ADDRESS/24]
 ```
-##[MPLS LDP Configuration]
+## [MPLS LDP Configuration]
 ```bash
 mpls ldp interface add interface=[PORT]
 mpls ldp interface add interface=[PORT]
 mpls ldp set enabled=yes lsr-id=[IP_LOOPBACK] transport-address=[IP_LOOPBACK]
 ```
-##[MPLS Service Configuration]
+## [MPLS Service Configuration]
 /VPLS Configuration
 ```bash
 @$NODE A
@@ -94,7 +94,7 @@ interface bridge add mtu=1500 name= vpls-R2-To-R3
 interface bridge port add bridge= vpls-R2-To-R3 interface=ether2
 interface bridge port add bridge=bridge-vpls interface= vpls-R2-To-R3 horizon=1
 ```
-##[Routingg Filter]
+## [Routingg Filter]
 ```bash
 routing filter add action=accept chain=ospf-out prefix[NETWORK-ADDRESS]
 routing filteradd action=discard chain=ospf-out
@@ -105,7 +105,7 @@ routing filteradd action=discard chain=bgp-out
 routing filteradd action=accept chain=bgp-out prefix=[NETWORK-ADDRESS] set-bgp-prepend=2
 routing filteradd action=discard chain=bgp-out
 ```
-##[setup DHCP-Server]
+## [setup DHCP-Server]
 /IP Pool
 ```bash
 ip pool add name=dhcp_pool0 ranges=[IP ADDRESS - IP ADDRESS]
@@ -123,15 +123,15 @@ ip dhcp-server add address-pool=dhcp_pool2 disabled=no interface=[PORT] name=[DE
 ip dhcp-client add disabled=no interface=[PORT]
 ip dhcp-client add interface=[PORT]
 ```
-##[setup DNS manual]
+## [setup DNS manual]
 ```bash
 ip dns set allow-remote-requests=yes servers=8.8.8.8
 ```
-##[setup NAT]
+## [setup NAT]
 ```bash
 ip firewall nat add action=masquerade chain=srcnat out-interface=[PORT]
 ```
-##[Verification]
+## [Verification]
 ```bash
 int print
 ip address print
